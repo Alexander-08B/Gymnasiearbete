@@ -125,38 +125,22 @@ WHERE ord.ord_id = :wordId";
 // Sökning på definitioner som innehåller ordet "eller"
 // SELECT * FROM `ord` INNER JOIN definition ON ord.ord_id = definition.ord_id WHERE definition.definition LIKE '%eller%';
 
-$sql = "SELECT/*Väljer den information som ska hämtas*/
-    ord.ord_id,
-    ord.ord,
-    ord.ord_typ,
-    definition.def_id,
-    definition.definition,
-    GROUP_CONCAT(/*Sammanfogar en definitions befintliga exM till en och samma rad.*/
-        ex_mening.mening
-        SEPARATOR '|'
-    ) AS exempelmeningar,/*Alias.*/
+/*function liveSearch($search) {
 
-    GROUP_CONCAT(
-        ord_relation.relaterat_ord_id
-        SEPARATOR '|'
-    ) AS relateratord
+    global $ordbank;
 
-FROM ord/*Utgångspunkt*/
+    $sql = "SELECT ord_id, ord, ord_typ FROM ord WHERE ord LIKE :search ORDER BY ord ASC LIMIT 10";
 
-LEFT JOIN definition
-    ON ord.ord_id = definition.ord_id/*Kopplar ihop tabellerna via ord_id(villkor)*/
 
-LEFT JOIN ex_mening
-    ON definition.def_id = ex_mening.def_id
+    $stmt = $ordbank->prepare($sql);
 
-INNER JOIN ord_relation
-    ON ord.ord_id = ord_relation.ord_id
+    $stmt->bindValue(
+        ':search',
+        $search . '%',
+        PDO::PARAM_STR
+    );
 
-WHERE ord.ord_id = :wordId/*Hämtar information utifrån det angivna ID:et*/
+    $stmt->execute();
 
-GROUP BY/*Grupperar utifrån de angivna kolumnerna.*/
-    ord.ord_id,
-    ord.ord,
-    ord.ord_typ,
-    definition.def_id,
-    definition.definition";
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}*/

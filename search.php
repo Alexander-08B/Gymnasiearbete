@@ -2,6 +2,28 @@
 require_once 'assets/functions.php';
 
 
+/*if (isset($_GET['ajax'])) {
+
+    header('Content-Type: application/json; charset=utf-8');
+
+    $search = trim($_GET['word'] ?? '');
+
+    // Minst två tecken krävs
+    if (mb_strlen($search) < 2) {
+
+        echo json_encode([]);
+        exit;
+    }
+
+    // Hämta sökresultat
+    $results = liveSearch($search);
+
+    // Returnera resultat som JSON
+    echo json_encode($results, JSON_UNESCAPED_UNICODE);
+
+    exit;
+}*/
+
 if (isset($_POST['submit'])){
     $word = trim($_POST['word']);
 
@@ -31,7 +53,7 @@ if (isset($_POST['submit'])){
 <h1>Sök efter ord</h1>
     <form method="post" action="">
         <label for="name"></label>
-        <input type="text" id="word" name="word" required>
+        <input type="text" id="word" name="word" autocomplete="off" required>
         <br>
         <input type="submit" name="submit" value="Sök efter ord">
     </form>

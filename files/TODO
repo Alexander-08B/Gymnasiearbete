@@ -40,6 +40,8 @@ Samanfattning av det arbete som kvarstår(Skrivet v.49):
     -CSS
     -kodkommentarer
     -Fulländat söksystem, dvs sökhistorik och live sökning
+            Detta kräver en javaScript fil för att slippa updatera sidan för varje tecken samt 
+            förändringar till sökfunktionen och söksidan.
     -Admin
     -Quiz/test
     -Möjligheten att spara ord
