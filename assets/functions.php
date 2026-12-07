@@ -125,22 +125,14 @@ WHERE ord.ord_id = :wordId";
 // Sökning på definitioner som innehåller ordet "eller"
 // SELECT * FROM `ord` INNER JOIN definition ON ord.ord_id = definition.ord_id WHERE definition.definition LIKE '%eller%';
 
-/*function liveSearch($search) {
-
+function liveSearch($search) {
     global $ordbank;
 
-    $sql = "SELECT ord_id, ord, ord_typ FROM ord WHERE ord LIKE :search ORDER BY ord ASC LIMIT 10";
-
+    $sql = "SELECT ord_id, ord FROM ord WHERE ord LIKE :search ORDER BY ord ASC LIMIT 10";
 
     $stmt = $ordbank->prepare($sql);
 
-    $stmt->bindValue(
-        ':search',
-        $search . '%',
-        PDO::PARAM_STR
-    );
-
+    $stmt->bindValue(':search', $search . '%', PDO::PARAM_STR);
     $stmt->execute();
-
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}*/
+}

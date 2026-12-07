@@ -2,7 +2,7 @@
 require_once 'assets/functions.php';
 
 
-/*if (isset($_GET['ajax'])) {
+if (isset($_GET['ajax'])) {
 
     header('Content-Type: application/json; charset=utf-8');
 
@@ -20,9 +20,8 @@ require_once 'assets/functions.php';
 
     // Returnera resultat som JSON
     echo json_encode($results, JSON_UNESCAPED_UNICODE);
-
     exit;
-}*/
+}
 
 if (isset($_POST['submit'])){
     $word = trim($_POST['word']);
@@ -52,11 +51,13 @@ if (isset($_POST['submit'])){
 <!--Innehåll-->
 <h1>Sök efter ord</h1>
     <form method="post" action="">
-        <label for="name"></label>
+        <label for="word"></label>
         <input type="text" id="word" name="word" autocomplete="off" required>
+        <div id="res"></div>
         <br>
         <input type="submit" name="submit" value="Sök efter ord">
     </form>
 
+<script src="assets/live_search.js"></script>
 </body>
 </html>
