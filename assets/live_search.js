@@ -12,18 +12,25 @@ searchInput.onkeyup = function(){
         results.innerHTML = "";
         return;
     }
-    
     //Skicka AJAX-förfrågan
-    fetch("?ajax=1&word=" + encodeURIComponent(word)).then(response => response.json())
+    fetch("?ajax=1&word=" + encodeURIComponent(word))
+    .then(response => response.json())
+    
     
     //Ta emot sökresultat
     .then(data => {
         //Visa sökresultat
         results.innerHTML = "";
+        
 
         data.forEach(item => {
             const li = document.createElement("li");
-            li.textContent = item.ord;
+            const link = document.createElement("a");
+
+            link.textContent = item.ord;
+            link.href = "word.php?id=" + item.ord_id;
+
+            li.appendChild(link);
             results.appendChild(li);
         });
     })

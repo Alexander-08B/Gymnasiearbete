@@ -4,21 +4,34 @@ session_start();
 
 $wordInfo = [];
 
+//Kontrollera om ett ID har skickats via URL
+if (isset($_GET['id'])) {
+
+    $id = $_GET['id'];
+
+    if ($id > 0) {
+
+        //Hämta ordets information
+        $wordInfo = getWordInfo($id);
+    }
+}
+
 if (isset($_GET['word'])) {
 
     $search = trim($_GET['word']);
 
     if ($search !== '') {
 
-        // Hitta ordets ID
+        //Hitta ordets ID
         $record = searchWord($search);
 
-        // Hämta information om ordet
+        //Hämta ordets information
         if ($record) {
             $wordInfo = getWordInfo($record['ord_id']);
         }
     }
 }
+
 ?>
 
 <!DOCTYPE html>

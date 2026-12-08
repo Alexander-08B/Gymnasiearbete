@@ -10,7 +10,6 @@ if (isset($_GET['ajax'])) {
 
     // Minst två tecken krävs
     if (mb_strlen($search) < 2) {
-
         echo json_encode([]);
         exit;
     }

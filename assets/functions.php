@@ -136,3 +136,33 @@ function liveSearch($search) {
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function searchHistory($userId, $wordId){
+    global $ordbank;
+
+    $sql = "INSERT INTO sok_historik(anv_id, ord_id) VALUES(:userId, :wordId)";
+
+    $stmt = $ordbank->prepare($sql);
+
+    $stmt->bindValue(':userId', $userId, PDO::PARAM_INT);
+    $stmt->bindValue(':wordId', $wordId, PDO::PARAM_INT);
+
+     try {
+        return $stmt->execute();
+    }
+    catch (Exception $e) {
+        return false;
+    }
+}
+
+function getHistory($userId){//Behöver tilläg av datum via TIMESTAMP
+    global $ordbank;
+
+    $sql = "SELECT ord.ord_id, ord.ord FROM sok_historik JOIN ord ON sok_historik.ord_id = ord.ord_id WHERE sok_historik.anv_id = :userId";
+
+    $stmt = $ordbank->prepare($sql);
+
+    $stmt ->bindValue(':userId', $userId);
+    $stmt->excecute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
