@@ -16,7 +16,7 @@ if (isset($_GET['id'])) {
     }
 }
 
-if (isset($_GET['word'])) {
+elseif (isset($_GET['word'])) {
 
     $search = trim($_GET['word']);
 
@@ -27,9 +27,16 @@ if (isset($_GET['word'])) {
 
         //Hämta ordets information
         if ($record) {
-            $wordInfo = getWordInfo($record['ord_id']);
+            $id = $record['ord_id'];
+            $wordInfo = getWordInfo($id);
         }
     }
+}
+
+if(!empty($wordInfo)){
+    $user = getUser($_SESSION['username']);
+    searchHistory($user['anv_id'], $id);
+
 }
 
 ?>

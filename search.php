@@ -1,6 +1,19 @@
 <?php
 require_once 'assets/functions.php';
+session_start();
 
+// Hämta sökhistorik
+if (isset($_GET['history'])) {
+
+    header('Content-Type: application/json; charset=utf-8');
+
+    $user = getUser($_SESSION['username']);
+    $history = getHistory($user['anv_id']);
+
+
+    echo json_encode($history, JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 if (isset($_GET['ajax'])) {
 

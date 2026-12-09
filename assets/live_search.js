@@ -41,6 +41,33 @@ searchInput.onkeyup = function(){
     });
 };
 
+// Visa sökhistorik när sökfältet markeras
+searchInput.onfocus = function() {
+
+    if (searchInput.value.trim().length === 0) {
+
+        fetch("?history=1")
+        .then(response => response.json())
+        .then(data => {
+
+            results.innerHTML = "";
+
+            data.forEach(item => {
+
+                const li = document.createElement("li");
+                const link = document.createElement("a");
+
+                link.textContent = item.ord;
+                link.href = "word.php?id=" + item.ord_id;
+
+                li.appendChild(link);
+                results.appendChild(li);
+            });
+        });
+    }
+};
+
+
 
 
 

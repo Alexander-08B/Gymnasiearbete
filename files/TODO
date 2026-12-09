@@ -35,11 +35,15 @@ och i sql-frågan söka efter def_id istället för ord_id i följande del: WHER
 Eventuellt koda en funktion för sökning att implementera på befintliga sidor för att 
 möjligöra enklare sökning samt underlätta vid själva tilläget av dessa sökfält.
 
+Viktigt! Ifall tid kvarstår efter implementationen av huvudfunktioner - skapa ett event i phpmyadmin som raderar sökhistorik om de möter vilkor x.
+Detta för att avvärja/förhindra överbelastning.
+Behöver även förhindra dubbleter från att visas i sökhistoriken.
+
 Samanfattning av det arbete som kvarstår(Skrivet v.49):
     -Säkerhet
     -CSS
     -kodkommentarer
-    -Fulländat söksystem, dvs sökhistorik(Inte klar) och live sökning(Klar!)
+    -Fulländat söksystem, dvs sökhistorik(klar!) och live sökning(Klar!)
             Detta kräver en javaScript fil för att slippa updatera sidan för varje tecken samt 
             förändringar till sökfunktionen och söksidan.
     -Admin

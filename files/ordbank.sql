@@ -3,8 +3,8 @@
 -- https://www.phpmyadmin.net/
 --
 -- Värd: localhost:3306
--- Tid vid skapande: 17 nov 2026 kl 11:30
--- Serverversion: 8.4.13-0ubuntu0.26.04.2
+-- Tid vid skapande: 09 dec 2026 kl 09:23
+-- Serverversion: 8.4.13-0ubuntu0.26.04.1
 -- PHP-version: 8.5.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -54,11 +54,8 @@ CREATE TABLE `anvandare` (
 --
 
 INSERT INTO `anvandare` (`anv_id`, `anvandarnamn`, `email`, `losenord`, `roll`) VALUES
-(3, 't', 't@t.se', '$2y$12$hL4CT05UnX6JLbaDGoc/8OLBzxl1g4l8rzVUxGCk27UD6PicQ0dau', 'anvandare'),
-(11, 'test', 'test@test.se', '$2y$12$rlUO4uYfiJGhB6fDg6Y9jOn9mGB1HSr3ImoQbO1cnxQpd.lNMBNx6', 'anvandare'),
-(12, 'test2', 'test2@test2.se', '$2y$12$JhE/Ctwnl3A7JVuJHQMMo.v6qd2NlXF3jfq33A3d73J43VkXL0P8K', 'anvandare'),
-(13, 'test3', 'test3@test3.se', '$2y$12$sjSS0gwn4YCM.APVrdu0VuQx1nOwMY19Omwn2w0cYRXjmocM2JNtm', 'anvandare'),
-(14, 't2', '', '$2y$12$etVt/QHS2CmyLLqhw9tvDuITujkFQo7GpPCDFemG/VxRbsawJ66kC', 'anvandare');
+(1, 't', '', '$2y$12$.S6/7XWnqK3aqEGl9HWtAea3wu9Frvx0kX5I4h1w2XHeSO6XP/Oaq', 'anvandare'),
+(2, 'leo', 'leo@leo.com', '$2y$12$hQpJwUNIFCGqsjIr9MS7yuZ7YHG2O/Bknkb6IUrW52bXoA99HoM9m', 'anvandare');
 
 -- --------------------------------------------------------
 
@@ -72,6 +69,20 @@ CREATE TABLE `definition` (
   `definition` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumpning av Data i tabell `definition`
+--
+
+INSERT INTO `definition` (`def_id`, `ord_id`, `definition`) VALUES
+(1, 1, 'slinga av hängande, oordnar hår'),
+(2, 1, 'En form av prövning avseed att mäta eller granska egenskaper och färdigheter'),
+(4, 4, 'undersökning eller test'),
+(5, 4, 'urval eller exempel'),
+(6, 5, 'utfrågning (speciellt av misstänkt);\r\n(muntlig)'),
+(7, 5, 'Ett prov, test och annat dylikt'),
+(8, 6, 'en form avundersökning eller granskning.'),
+(9, 6, 'en form av påfrestning eller lidande.');
+
 -- --------------------------------------------------------
 
 --
@@ -83,6 +94,21 @@ CREATE TABLE `ex_mening` (
   `mening` text NOT NULL,
   `def_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumpning av Data i tabell `ex_mening`
+--
+
+INSERT INTO `ex_mening` (`exm_id`, `mening`, `def_id`) VALUES
+(1, 'test1', 1),
+(2, 'test2', 2),
+(3, 'prov1', 4),
+(4, 'prov2', 5),
+(5, 'test3', 1),
+(6, 'Efter förhör anhölls hon av åklagare på den svagare misstankegraden skäligen misstänkt.', 6),
+(7, 'förhör2', 7),
+(8, 'prövning1', 8),
+(9, 'prövning2', 9);
 
 -- --------------------------------------------------------
 
@@ -102,8 +128,9 @@ CREATE TABLE `ord` (
 
 INSERT INTO `ord` (`ord_id`, `ord`, `ord_typ`) VALUES
 (1, 'test', 'substantiv'),
-(2, 'prov', 'substantiv'),
-(3, 'test', 'substantiv');
+(4, 'prov', 'substantiv'),
+(5, 'förhör', 'substantiv'),
+(6, 'prövning', 'substantiv');
 
 -- --------------------------------------------------------
 
@@ -112,7 +139,7 @@ INSERT INTO `ord` (`ord_id`, `ord`, `ord_typ`) VALUES
 --
 
 CREATE TABLE `ord_relation` (
-  `id` int NOT NULL,
+  `ord_relation_id` int NOT NULL,
   `ord_id` int NOT NULL,
   `relaterat_ord_id` int NOT NULL,
   `relations_typ` varchar(30) NOT NULL
@@ -122,8 +149,13 @@ CREATE TABLE `ord_relation` (
 -- Dumpning av Data i tabell `ord_relation`
 --
 
-INSERT INTO `ord_relation` (`id`, `ord_id`, `relaterat_ord_id`, `relations_typ`) VALUES
-(1, 1, 2, 'synonym');
+INSERT INTO `ord_relation` (`ord_relation_id`, `ord_id`, `relaterat_ord_id`, `relations_typ`) VALUES
+(1, 1, 4, 'synonym'),
+(2, 1, 5, 'synonym'),
+(3, 1, 6, 'synonym'),
+(4, 4, 5, 'synonym'),
+(5, 4, 6, 'synonym'),
+(6, 5, 6, 'synonym');
 
 -- --------------------------------------------------------
 
@@ -136,6 +168,14 @@ CREATE TABLE `sok_historik` (
   `anv_id` int NOT NULL,
   `ord_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumpning av Data i tabell `sok_historik`
+--
+
+INSERT INTO `sok_historik` (`his_id`, `anv_id`, `ord_id`) VALUES
+(1, 1, 1),
+(2, 1, 6);
 
 -- --------------------------------------------------------
 
@@ -185,13 +225,14 @@ ALTER TABLE `ex_mening`
 -- Index för tabell `ord`
 --
 ALTER TABLE `ord`
-  ADD PRIMARY KEY (`ord_id`);
+  ADD PRIMARY KEY (`ord_id`),
+  ADD UNIQUE KEY `ord_UNIQUE` (`ord`);
 
 --
 -- Index för tabell `ord_relation`
 --
 ALTER TABLE `ord_relation`
-  ADD PRIMARY KEY (`id`),
+  ADD PRIMARY KEY (`ord_relation_id`),
   ADD KEY `fk_ord_relation_id_idx` (`relaterat_ord_id`),
   ADD KEY `fk_ord_id_2_idx` (`ord_id`);
 
@@ -224,37 +265,37 @@ ALTER TABLE `administrator`
 -- AUTO_INCREMENT för tabell `anvandare`
 --
 ALTER TABLE `anvandare`
-  MODIFY `anv_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `anv_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT för tabell `definition`
 --
 ALTER TABLE `definition`
-  MODIFY `def_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `def_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT för tabell `ex_mening`
 --
 ALTER TABLE `ex_mening`
-  MODIFY `exm_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `exm_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT för tabell `ord`
 --
 ALTER TABLE `ord`
-  MODIFY `ord_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `ord_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT för tabell `ord_relation`
 --
 ALTER TABLE `ord_relation`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `ord_relation_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT för tabell `sok_historik`
 --
 ALTER TABLE `sok_historik`
-  MODIFY `his_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `his_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Restriktioner för dumpade tabeller

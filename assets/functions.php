@@ -155,14 +155,15 @@ function searchHistory($userId, $wordId){
     }
 }
 
-function getHistory($userId){//Behöver tilläg av datum via TIMESTAMP
+function getHistory($userId){
     global $ordbank;
 
-    $sql = "SELECT ord.ord_id, ord.ord FROM sok_historik JOIN ord ON sok_historik.ord_id = ord.ord_id WHERE sok_historik.anv_id = :userId";
+    $sql = "SELECT ord.ord_id, ord.ord, sok_historik.sok_datum FROM sok_historik JOIN ord ON sok_historik.ord_id = ord.ord_id WHERE sok_historik.anv_id = :userId
+    ORDER BY sok_historik.sok_datum DESC LIMIT 10";
 
     $stmt = $ordbank->prepare($sql);
 
     $stmt ->bindValue(':userId', $userId);
-    $stmt->excecute();
+    $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
